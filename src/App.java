@@ -17,7 +17,7 @@ import java.util.Scanner;
 * Fecha : 28/10/2026
 * Autor : Sergio
 */
-public class Eldoria {
+public class App {
     public static void main(String[] args) {
         
         //PARTE DECLARATIVA
@@ -247,3 +247,4 @@ public class Eldoria {
         scanner.close();
     }
 }
+

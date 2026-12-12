@@ -1,6 +1,5 @@
-import java.util.Scanner;
-
 import util.ColoresANSI;
+import util.LectorConsola;
 
 /*
 * Eldoria: Treasures of the Fallen Kingdom
@@ -24,10 +23,9 @@ public class App {
         
         //PARTE DECLARATIVA
 
-        //Creamos escaner y las variables para las respuestas de las peticiones que hagamos
+        //Creamos las variables para las respuestas de las peticiones que hagamos
         int respuesta;
         int accion;
-        Scanner scanner =new Scanner(System.in);
 
         //Creamos el personaje que tendremos, en este caso las estadisticas iniciales seran vida = 50 daño = 10 oro = 0 
         int[] personaje = {50,10,0};
@@ -70,7 +68,7 @@ public class App {
             System.out.println("*  2.Consultar estadisticas *");
             System.out.println("*          3.Salir          *");
             System.out.println("*****************************" + ColoresANSI.RESET);
-            respuesta = scanner.nextInt();
+            respuesta = LectorConsola.leerEntero("Elige una opción: ");
 
             if (respuesta == 1) {
 
@@ -120,8 +118,7 @@ public class App {
                     System.out.println("1. Atacar");
                     System.out.println("2. Defenderse (El daño enemigo se reducira a la mitad)");
                     System.out.println("3. Huir (Volveras al menú principal conservando tus estadisticas y oro actuales)");
-                    System.out.print("Elige una opcion: " + ColoresANSI.RESET);
-                    accion = scanner.nextInt();
+                    accion = LectorConsola.leerEntero("Elige una opcion: " + ColoresANSI.RESET);
 
                     boolean defenderse = false;
                     
@@ -237,7 +234,6 @@ public class App {
                 System.out.println("Elige una de las opciones dentro del menu");
             }
         }
-        scanner.close();
     }
 }
 

@@ -19,60 +19,72 @@ import util.LectorConsola;
 * Autor : Sergio
 */
 public class App {
-    public static void main(String[] args) {
-        
-        //PARTE DECLARATIVA
 
-        //Creamos las variables para las respuestas de las peticiones que hagamos
-        int respuesta;
-        int accion;
+    // Datos del personaje y enemigos
+    private static int[] personaje = {50, 10, 0};
 
-        //Creamos el personaje que tendremos, en este caso las estadisticas iniciales seran vida = 50 daño = 10 oro = 0 
-        int[] personaje = {50,10,0};
-        //Creamos los enemigos con los que nos enfrentaremos
-        int[] slime = {20,7,5};
-        int[] goblin = {20,6,6};
-        int[] esqueleto = {25,7,7};
+    private static int[] slime = {20, 7, 5};
+    private static int[] goblin = {20, 6, 6};
+    private static int[] esqueleto = {25, 7, 7};
 
-        //Creamos el sistema de niveles y dificultades
+    // Sistema de niveles y dificultades
+    private static int nivel = 1;
+    private static int experiencia = 0;
+    private static int experienciaNecesaria = 20;
+    private static int vidaMaxima = 50;
 
-        int nivel = 1;
-        int experiencia = 0;
-        int experienciaNecesaria = 20;
-        int vidaMaxima = 50;
+    private static int sala = 1;
+    private static boolean vivo = true;
 
-        int sala = 1;
-        boolean vivo = true;
+    // Constantes del juego
+    private static final int CURACION_VICTORIA = 10;
+    private static final int EXPERIENCIA_VICTORIA = 10;
+    private static final int MEJORA_DANO_NIVEL = 4;
+    private static final int MEJORA_VIDA_MAXIMA_NIVEL = 10;
+    private static final int AUMENTO_VIDA_ENEMIGO_SALA = 5;
+    private static final int AUMENTO_DAÑO_ENEMIGO_SALA = 2;
+    private static final int AUMENTO_ORO_ENEMIGO_SALA = 2;
 
-        final int CURACION_VICTORIA = 10;
-        final int EXPERIENCIA_VICTORIA = 10;
-        final int MEJORA_DANO_NIVEL = 4;
-        final int MEJORA_VIDA_MAXIMA_NIVEL = 10;
-        final int AUMENTO_VIDA_ENEMIGO_SALA = 5;
-        final int AUMENTO_DAÑO_ENEMIGO_SALA = 2;
-        final int AUMENTO_ORO_ENEMIGO_SALA = 2;
 
-        //////////////////////////////////////////////////////////////////////////////////////
 
-        //CUERPO
 
-        respuesta = 1 ;//Inicialización de variables
-        accion = 0;
 
-        while (respuesta != 3 && vivo == true) {
 
-            System.out.println(ColoresANSI.AZUL + "*****************************");
-            System.out.println("* QUE OPCIÓN QUIERES ELEGIR *");
-            System.out.println("*****************************");
-            System.out.println("* 1.Batallar en la mazmorra *");
-            System.out.println("*  2.Consultar estadisticas *");
-            System.out.println("*          3.Salir          *");
-            System.out.println("*****************************" + ColoresANSI.RESET);
-            respuesta = LectorConsola.leerEntero("Elige una opción: ");
+    private static void mostrarMenu(){
+        System.out.println(ColoresANSI.AZUL + "*****************************");
+        System.out.println("* QUE OPCIÓN QUIERES ELEGIR *");
+        System.out.println("*****************************");
+        System.out.println("* 1.Batallar en la mazmorra *");
+        System.out.println("*  2.Consultar estadisticas *");
+        System.out.println("*          3.Salir          *");
+        System.out.println("*****************************" + ColoresANSI.RESET);
+    }
 
-            if (respuesta == 1) {
 
-                int enemigoAleatorio = (int)(Math.random()*3); // los enemigos seran 0=slime , 1=goblin, 2=esqueleto.
+
+
+    private static void mostrarEstadisticas(){
+            System.out.println(ColoresANSI.MORADO + "*******************************");
+            System.out.println("*         ESTADÍSTICAS        *");
+            System.out.println("*******************************");
+            String[] nombres = {"VIDA", "DAÑO", "ORO"};
+            for (int i=0; i < personaje.length; i++){
+                System.out.printf("* %-13s = %-10d *%n", nombres[i], personaje[i]);
+            }
+            System.out.printf("* NIVEL         = %-10d *%n", nivel);
+            System.out.printf("* EXPERIENCIA   = %-10s *%n", experiencia + "/" + experienciaNecesaria);
+            System.out.printf("* SALA ACTUAL   = %-10d *%n", sala);
+            System.out.println("*******************************" + ColoresANSI.RESET);
+    }
+
+    private static void salirDelJuego() {
+        System.out.println("Has salido del programa");
+    }
+
+    private static void batallarenMazmorra(){
+        int accion = 0;
+
+        int enemigoAleatorio = (int)(Math.random()*3); // los enemigos seran 0=slime , 1=goblin, 2=esqueleto.
 
                 int vidaEnemigo;
                 int dañoEnemigo;
@@ -211,28 +223,45 @@ public class App {
                         break;
                     }
                 }
-            }
-            if (respuesta == 2) {
-                System.out.println(ColoresANSI.MORADO + "*******************************");
-                System.out.println("*         ESTADÍSTICAS        *");
-                System.out.println("*******************************");
-                String[] nombres = {"VIDA", "DAÑO", "ORO"};
-                for (int i=0; i < personaje.length; i++){
-                    System.out.printf("* %-13s = %-10d *%n", nombres[i], personaje[i]);
-                }
-                System.out.printf("* NIVEL         = %-10d *%n", nivel);
-                System.out.printf("* EXPERIENCIA   = %-10s *%n", experiencia + "/" + experienciaNecesaria);
-                System.out.printf("* SALA ACTUAL   = %-10d *%n", sala);
-                System.out.println("*******************************" + ColoresANSI.RESET);
-            }
-            if (respuesta == 3) {
-                System.out.println("Has salido del programa");
-            }
+    }
 
-            else if (respuesta <1 || respuesta >3){ 
 
-                System.out.println("Elige una de las opciones dentro del menu");
-            }
+
+
+    private static void ejecutarOpcion(int respuesta) {
+
+        if (respuesta == 1) {
+            batallarenMazmorra();
+        }
+        else if (respuesta == 2) {
+            mostrarEstadisticas();
+        }
+        else if (respuesta == 3) {
+            salirDelJuego();
+        }
+        else {
+            System.out.println("Elige una de las opciones dentro del menu");
+        }
+    }
+
+
+
+    public static void main(String[] args) {
+        
+
+        int respuesta;
+
+        respuesta = 1 ;//Inicialización de variables
+
+
+        while (respuesta != 3 && vivo == true) {
+
+            mostrarMenu();
+            respuesta = LectorConsola.leerEntero("Elige una opción: ");
+            ejecutarOpcion(respuesta);
+
+            
+            
         }
     }
 }

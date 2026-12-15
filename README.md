@@ -1,3 +1,4 @@
+
 # Eldoria: Treasures of the Fallen Kingdom
 
 ## Descripción
@@ -17,7 +18,8 @@ El objetivo es sobrevivir y avanzar por tantas salas como sea posible, mejorando
 - Aumento de dificultad según avanzas por las salas.
 - Posibilidad de atacar, defenderse o huir de los combates.
 - Consulta de las estadísticas del personaje.
-- Colores en la consola para hacer los menús más claros.
+- Colores ANSI en la consola.
+- Validación de las entradas introducidas por teclado.
 
 ## Requisitos
 
@@ -32,14 +34,16 @@ Desde la carpeta principal del proyecto, abre una terminal y ejecuta:
 **Compilar:**
 
 ```bash
-javac -d bin src/Eldoria.java
+javac -d out src/App.java src/util/ColoresANSI.java src/util/LectorConsola.java
 ```
 
 **Ejecutar:**
 
 ```bash
-java -cp bin Eldoria
+java -cp out App
 ```
+
+También puedes ejecutar el proyecto desde Visual Studio Code utilizando la opción Run Java.
 
 ## Cómo jugar
 
@@ -66,12 +70,15 @@ La partida termina cuando el personaje se queda sin vida o cuando el jugador dec
 ```text
 Eldoria/
 ├── src/
-│   └── Eldoria.java
-├── docs/
-│   └── ELDORIA.pdf
+│   ├── App.java
+│   └── util/
+│       ├── ColoresANSI.java
+│       └── LectorConsola.java
 ├── README.md
 └── .gitignore
 ```
+
+La carpeta `out/` contiene los archivos compilados `.class` y se genera al compilar el proyecto. No forma parte del código fuente.
 
 ## Tecnologías utilizadas
 
@@ -81,7 +88,17 @@ Eldoria/
 
 ## Versión
 
-Versión 1.1 - Primera evaluación.
+**Versión 1.2 - Segunda fase: Modularización y análisis.**
+
+## Cambios respecto a la versión 1.0
+
+- Renombrado del archivo principal de `Eldoria.java` a `App.java`.
+- Modularización del programa mediante métodos.
+- Creación de la clase `ColoresANSI` para centralizar los colores de la consola.
+- Creación de la clase `LectorConsola` para gestionar y validar las entradas del usuario.
+- Reorganización del proyecto mediante paquetes.
+
+No se han añadido nuevas mecánicas de juego. Se mantiene la funcionalidad de la versión anterior.
 
 ## Autor
 
